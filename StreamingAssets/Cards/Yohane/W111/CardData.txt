@@ -530,7 +530,7 @@ Cont: GiveSelf
         GainPower X
     }
 }
-Text Cont: During your turn, this card gets +200 for each of your opponent's backstage characters.
+Text Cont: During your turn, this card gets +2000 for each of your opponent's backstage characters.
 *StockHealer
 EndCard
 
@@ -826,13 +826,16 @@ Soul 1
 Trait1 Sound of Heart
 Auto: OnPlay
 {
-	PayCost Discard 1 Any
+	If StageContains 4 Other && HasTrait Sound of Heart
 	{
-		OpponentMessage Choose a climax to keep in your waiting room.
-		OpponentSearchLocationForTargets WaitingRoom 1 1 IsClimax
-		ReverseTargets OpponentWaitingRoom
-		MoveCard OpponentDeck
-		ShuffleLocation OpponentDeck
+		PayCost Discard 1 Any
+		{
+			OpponentMessage Choose a climax to keep in your waiting room.
+			OpponentSearchLocationForTargets WaitingRoom 1 1 IsClimax
+			ReverseTargets OpponentWaitingRoom
+			MoveCard OpponentDeck
+			ShuffleLocation OpponentDeck
+		}
 	}
 }
 Text Auto: [Put 1 card from your hand into your waiting room] When this card is placed on the stage from your hand, if the number of other «Sound of Heart» characters you have is 4 or more, you may pay the cost. If you do, your opponent chooses 1 climax in their waiting room, returns all cards except that card from their waiting room to their deck, and shuffles their deck.
@@ -1678,7 +1681,10 @@ Soul 1
 Trait1 Sound of Heart
 Auto: OnPlay
 {
-    *OptionalDrawDiscard
+    If StageContains 2 Other && HasTrait Sound of Heart
+    {
+        *OptionalDrawDiscard
+    }
 }
 Text Auto: When this card is placed on the stage from your hand, if the number of other «Sound of Heart» characters you have is 2 or more, you may draw a card. If you do, discard a card from your hand to the waiting room.
 *RedLevel1Bomb
@@ -1704,8 +1710,9 @@ Auto: EndOfMyTurn
         If HasTarget
         {
             SaveTargets
-            TargetLocation CenterStage
-            NarrowTargets HasTrait Sound of Heart && Not InSavedTargets
+            Rest
+            TargetLocation Backstage
+            NarrowTargets HasTrait Sound of Heart
             ChooseCharacterFromTargets Choose a character in your backstage to exchange with.
             Rest
             Exchange
@@ -2256,7 +2263,7 @@ Auto: OnSpecificClimaxPlay Glimpse of Harmony
         {
             Auto: OnAttack
             {
-                PayCost Rest 1 Any
+                PayCost Rest 1 CardPosition Stand
                 {
                     GainSpecialEffect AdditionalTrigger
                     GainSpecialEffect AdditionalTrigger
@@ -2472,7 +2479,7 @@ Effect:
     {
         *OptionalHeal
         *OptionalHeal
-        *GiveCharacterPower(2500,Sound of Heart)
+        *GiveCharacterPower(1500,Sound of Heart)
     }
     TargetSelf
     MoveCard Memory
@@ -2718,7 +2725,7 @@ Auto: OnPlay
 {
     PayCost Discard 1 Any
     {
-        SearchLocationForTargets WaitingRoom 0 1 Compare ThatCardsLevel 0 OrLess && IsCharacter && HasTrait Adolescence
+        SearchLocationForTargets WaitingRoom 0 1 Compare ThatCardsLevel 0 OrLess && IsCharacter && HasTrait Sound of Heart
         PlaceOnStage false true true false
     }
 }
